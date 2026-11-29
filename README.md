@@ -276,6 +276,7 @@ Saya juga mengalami kesulitan di bagian commit bertahap, sehingga meminta bantua
 6. Muncul IllegalArgumentException: Cannot set a null TableModel. initComponents() dipanggil di awal konstruktor dan menjalankan kontakTable.setModel(model), padahal model masih null karena baru dibuat sesudahnya. Karena itu atribut model harus sudah dibuat saat dideklarasikan, sebelum initComponents() berjalan.
 
 # _______________________________________________________________
+# p10-mvc-siperpus
 
 # Jawaban Eksperimen Praktikum 6
 1. Saat aplikasi dibuka, tabel buku akan kosong karena objek BukuDaoMemori dibuat tanpa mengisi data contoh. Kelas yang perlu diperhatikan adalah AplikasiBuku dan BukuDaoMemori, karena AplikasiBuku menentukan sumber data yang digunakan, sedangkan BukuDaoMemori mengatur penyimpanan datanya.
