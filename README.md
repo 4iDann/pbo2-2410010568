@@ -275,4 +275,22 @@ Saya juga mengalami kesulitan di bagian commit bertahap, sehingga meminta bantua
 
 6. Muncul IllegalArgumentException: Cannot set a null TableModel. initComponents() dipanggil di awal konstruktor dan menjalankan kontakTable.setModel(model), padahal model masih null karena baru dibuat sesudahnya. Karena itu atribut model harus sudah dibuat saat dideklarasikan, sebelum initComponents() berjalan.
 
+# _______________________________________________________________
 
+# Jawaban Eksperimen Praktikum 6
+1. Saat aplikasi dibuka, tabel buku akan kosong karena objek BukuDaoMemori dibuat tanpa mengisi data contoh. Kelas yang perlu diperhatikan adalah AplikasiBuku dan BukuDaoMemori, karena AplikasiBuku menentukan sumber data yang digunakan, sedangkan BukuDaoMemori mengatur penyimpanan datanya.
+
+2. Ketika menambahkan buku dengan kode PBO-001 yang sudah digunakan, aplikasi akan menampilkan pesan kesalahan bahwa kode tersebut sudah dipakai buku lain. Setelah pesan ditutup, dialog tambah buku akan muncul kembali dengan isian sebelumnya sehingga pengguna tidak perlu mengetik ulang seluruh data.
+
+3. Kelas yang harus diimpor oleh PanelBuku adalah BukuDao beserta implementasinya jika digunakan secara langsung. Hal ini melanggar pola MVC karena View seharusnya hanya mengatur tampilan dan interaksi pengguna, bukan mengakses atau mengatur penghapusan data secara langsung. Proses tersebut seharusnya dilakukan oleh Controller.
+
+4. Kelas BukuDaoMemori akan langsung gagal dikompilasi karena kelas tersebut mengimplementasikan interface BukuDao, tetapi belum memiliki implementasi method stokHabis(). Setiap kelas yang mengimplementasikan interface harus menyediakan seluruh method yang dideklarasikan di dalam interface tersebut.
+
+5. Kelas yang perlu diubah adalah BukuController. Tombol Cetak cukup ditambahkan pada PanelBuku sebagai bagian dari tampilan. Agar tombol tersebut memiliki fungsi, BukuController perlu memasang ActionListener pada tombol Cetak dan mengatur tindakan yang dijalankan ketika tombol ditekan.
+
+# Deklarasi AI
+Saya menggunakan bantuan AI, yaitu ChatGPT.
+
+AI digunakan untuk membantu memahami materi, memberikan arahan dalam penyusunan struktur package dan class Java, menjelaskan penerapan pola MVC, membantu mengatasi kendala selama proses pengerjaan di NetBeans, serta memberikan panduan dalam melakukan commit dan push project ke GitHub.
+
+Seluruh proses pengerjaan tetap saya ikuti dan praktikkan secara langsung. Saya juga melakukan pengujian terhadap aplikasi untuk memastikan fitur yang dibuat dapat berjalan dengan baik dan mencoba eksperimen berdasarkan praktikum 6.
