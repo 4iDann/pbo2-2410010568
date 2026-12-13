@@ -17,7 +17,6 @@ import javax.swing.JTextField;
  */
 public class DialogBuku extends javax.swing.JDialog {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DialogBuku.class.getName());
     private final int id;
     private Buku hasil; // tetap null jika dibatalkan
     
@@ -76,7 +75,7 @@ public class DialogBuku extends javax.swing.JDialog {
         bawahPanel = new javax.swing.JPanel();
         pesanLabel = new javax.swing.JLabel();
         tombolPanel = new javax.swing.JPanel();
-        batalSimpan = new javax.swing.JButton();
+        batalButton = new javax.swing.JButton();
         simpanButton = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -124,9 +123,9 @@ public class DialogBuku extends javax.swing.JDialog {
 
         tombolPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 8, 0));
 
-        batalSimpan.setText("Batal");
-        batalSimpan.addActionListener(this::batalSimpanActionPerformed);
-        tombolPanel.add(batalSimpan);
+        batalButton.setText("Batal");
+        batalButton.addActionListener(this::batalButtonActionPerformed);
+        tombolPanel.add(batalButton);
 
         simpanButton.setText("Simpan");
         simpanButton.addActionListener(this::simpanButtonActionPerformed);
@@ -139,9 +138,9 @@ public class DialogBuku extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void batalSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_batalSimpanActionPerformed
+    private void batalButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_batalButtonActionPerformed
         dispose();
-    }//GEN-LAST:event_batalSimpanActionPerformed
+    }//GEN-LAST:event_batalButtonActionPerformed
 
     private void simpanButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_simpanButtonActionPerformed
         simpan();
@@ -199,31 +198,9 @@ public class DialogBuku extends javax.swing.JDialog {
         setVisible(true);
         return hasil;
     }
-
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-    }
-
+   
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton batalSimpan;
+    private javax.swing.JButton batalButton;
     private javax.swing.JPanel bawahPanel;
     private javax.swing.JPanel formPanel;
     private javax.swing.JPanel isianPanel;
