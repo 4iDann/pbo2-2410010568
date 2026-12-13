@@ -320,3 +320,27 @@ Saya menggunakan bantuan AI, yaitu ChatGPT.
 AI digunakan untuk, memberikan panduan dalam pembuatan konfigurasi database dan penggunaan MySQL Connector/J, menjelaskan penggunaan PreparedStatement, ResultSet, Statement, dan try-with-resources, membantu memahami konsep SQL Injection dan penerapan Foreign Key pada database.
 
 Seluruh proses pengerjaan tetap saya ikuti dan praktikkan secara langsung, serta mencoba eksperimen praktikum 6.
+
+# _______________________________________________________________
+# p12-dao-jdbc-siperpus
+
+# Jawaban Eksperimen
+
+1. Setelah menambahkan buku dan menjalankan ulang aplikasi, data buku tetap muncul. Hal ini karena aplikasi Pertemuan 12 menggunakan MySQL sebagai tempat penyimpanan data secara permanen. Berbeda dengan Pertemuan 10 yang menggunakan penyimpanan memori, data dapat hilang ketika aplikasi ditutup.
+
+2. Buku tidak dapat dihapus karena data tersebut masih memiliki relasi dengan tabel peminjaman. Jika buku dihapus, riwayat peminjaman akan kehilangan referensi terhadap buku tersebut. Database mencegah penghapusan melalui aturan foreign key.
+
+3. Ketika MySQL dihentikan, aplikasi tidak dapat membuat koneksi ke database. Akibatnya, proses pencarian data buku gagal dijalankan. Kesalahan SQL ditangkap oleh BukuDaoJdbc, kemudian diteruskan sebagai DataAksesException dan ditangani oleh BukuController sehingga aplikasi menampilkan pesan kegagalan kepada pengguna.
+
+4. Judul buku dengan kode GIT-001 berubah menjadi Pro Git Edisi 2 pada aplikasi setelah data diperbarui secara langsung melalui HeidiSQL. Hal ini terjadi karena aplikasi menggunakan BukuDaoJdbc untuk mengambil data langsung dari database MySQL setiap kali tombol Cari diklik. Dengan demikian, perubahan yang dilakukan melalui HeidiSQL dapat langsung ditampilkan pada aplikasi tanpa harus mengubah kode program atau menjalankan ulang aplikasi.
+
+5. Ya, aplikasi tetap dapat berjalan meskipun MySQL dimatikan setelah baris kode: BukuDao dao = BukuDaoMemori.denganContoh(); digunakan untuk menggantikan BukuDaoJdbc. Hal ini karena BukuDaoMemori menyimpan dan mengelola data buku sementara di dalam memori aplikasi, sehingga tidak membutuhkan koneksi ke database MySQL.
+
+# Deklarasi AI
+Saya menggunakan bantuan AI, yaitu ChatGPT.
+
+AI digunakan untuk membantu proses penggunaan Git dan GitHub, khususnya dalam menjalankan perintah staging, commit, dan push proyek.
+
+Selain itu, karena terdapat beberapa perubahan pada file proyek P10 yang belum di-commit, ChatGPT membantu mengarahkan proses staging secara selektif agar hanya file proyek P12 yang dimasukkan ke dalam commit. Sehingga perubahan pada proyek P10 tidak tercampur dengan commit proyek P12.
+
+Untuk yang lain tidak ada kendala, modul p12 sudah sangat membantu
