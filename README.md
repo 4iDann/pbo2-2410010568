@@ -295,3 +295,28 @@ Saya menggunakan bantuan AI, yaitu ChatGPT.
 AI digunakan untuk membantu memahami materi, memberikan arahan dalam penyusunan struktur package dan class Java, menjelaskan penerapan pola MVC, membantu mengatasi kendala selama proses pengerjaan di NetBeans, serta memberikan panduan dalam melakukan commit dan push project ke GitHub.
 
 Seluruh proses pengerjaan tetap saya ikuti dan praktikkan secara langsung. Saya juga melakukan pengujian terhadap aplikasi untuk memastikan fitur yang dibuat dapat berjalan dengan baik dan mencoba eksperimen berdasarkan praktikum 6.
+
+# _______________________________________________________________
+# p11-jdbc-dasar
+
+# Tangkapan layar keluaran CrudAnggotaKonsol
+<img width="1920" height="1080" alt="crud anggota konsol" src="https://github.com/user-attachments/assets/6822aa92-29f9-4027-8a6a-25cb62ae91cf" />
+
+# Jawaban Eksperimen Praktikum 6
+1. Ketika Laragon dihentikan, MySQL juga ikut berhenti sehingga aplikasi Java tidak bisa terhubung ke database. Pada Output NetBeans akan muncul pesan koneksi gagal, biasanya berupa Communications link failure. Ini terjadi karena server MySQL sedang tidak aktif.
+
+2. Exception yang terjadi adalah IllegalStateException, karena program tidak menemukan file config.properties.
+Kesalahan tersebut berasal dari method bacaKonfigurasi() pada class KoneksiDatabase. Method tersebut bertugas memeriksa dan membaca file konfigurasi. Karena file sudah diganti namanya, program tidak bisa menemukannya.
+
+3. INSERT ditolak karena kode buku PBO-001 sudah digunakan oleh buku lain di dalam database. Setiap buku harus memiliki kode yang berbeda agar tidak terjadi data ganda.
+Constraint yang bekerja adalah UNIQUE, yaitu aturan database yang memastikan nilai pada kolom kode tidak boleh sama.
+
+4. Program akan mengalami SQLException karena parameter pertama pada PreparedStatement belum diberikan nilainya.
+Baris ps.setString(1, "%" + kata + "%") berfungsi mengisi tanda tanya (?) pada query SQL dengan kata yang ingin dicari. Jika baris tersebut dihapus, database tidak menerima nilai pencarian sehingga query tidak bisa dijalankan dengan benar.
+
+# Deklarasi AI
+Saya menggunakan bantuan AI, yaitu ChatGPT.
+
+AI digunakan untuk, memberikan panduan dalam pembuatan konfigurasi database dan penggunaan MySQL Connector/J, menjelaskan penggunaan PreparedStatement, ResultSet, Statement, dan try-with-resources, membantu memahami konsep SQL Injection dan penerapan Foreign Key pada database.
+
+Seluruh proses pengerjaan tetap saya ikuti dan praktikkan secara langsung, serta mencoba eksperimen praktikum 6.
