@@ -344,3 +344,25 @@ AI digunakan untuk membantu proses penggunaan Git dan GitHub, khususnya dalam me
 Selain itu, karena terdapat beberapa perubahan pada file proyek P10 yang belum di-commit, ChatGPT membantu mengarahkan proses staging secara selektif agar hanya file proyek P12 yang dimasukkan ke dalam commit. Sehingga perubahan pada proyek P10 tidak tercampur dengan commit proyek P12.
 
 Untuk yang lain tidak ada kendala, modul p12 sudah sangat membantu
+
+# _______________________________________________________________
+# p13-exception-junit
+
+# Tangkapan layar panel Test Results yang menunjukkan 33 test lulus
+<img width="959" height="503" alt="SS 33 test lulus" src="https://github.com/user-attachments/assets/995b4330-1d32-4049-8516-bfe86964c996" />
+
+# Eksperimen Praktikum 6
+1. Perubahan ini menyebabkan hasil perhitungan denda menjadi dua kali lipat dari nilai sebelumnya. Beberapa unit test yang mengharapkan denda sebesar Rp1.000 per hari akan gagal karena hasil aktual tidak lagi sesuai dengan nilai yang diharapkan. Hal ini menunjukkan bahwa unit test dapat mendeteksi perubahan aturan perhitungan denda yang tidak sesuai dengan ketentuan awal.
+
+2. Bagian Math.max(0, hariTerlambat) dihapus sehingga perhitungan denda langsung menggunakan hariTerlambat * DENDA_PER_HARI. Akibatnya, ketika buku dikembalikan sebelum atau tepat pada tanggal jatuh tempo, nilai keterlambatan dapat menjadi nol atau negatif. Kondisi tersebut dapat menghasilkan denda negatif, padahal seharusnya peminjam tidak dikenakan denda apabila tidak terlambat. Test yang memeriksa pengembalian tepat waktu atau sebelum jatuh tempo berpotensi gagal.
+
+3. Pemeriksaan peminjaman.sudahKembali() pada method kembalikan() dijadikan komentar. Akibatnya, sistem tidak lagi memiliki validasi untuk mencegah peminjaman yang sudah selesai dikembalikan sekali lagi. Kondisi tersebut memungkinkan proses pengembalian dilakukan berulang kali dan berpotensi menyebabkan stok buku bertambah secara tidak semestinya. Unit test yang memeriksa penolakan pengembalian kedua seharusnya gagal.
+
+4. Anotasi @BeforeEach pada PeminjamanServiceTest dihapus. Akibatnya, method yang bertugas menyiapkan objek DAO, service, dan data pengujian tidak dijalankan sebelum setiap test. Ketika test menggunakan objek yang belum diinisialisasi, pengujian dapat mengalami NullPointerException dan menghasilkan status error.
+
+# Deklarasi AI
+Saya menggunakan bantuan AI, yaitu ChatGPT.
+
+AI digunakan untuk membantu memahami konsep exception handling, pembuatan custom exception, penggunaan JUnit 5, serta memberikan arahan dalam penulisan dan pemeriksaan kode program.
+
+
