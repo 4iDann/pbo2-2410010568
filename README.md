@@ -365,4 +365,31 @@ Saya menggunakan bantuan AI, yaitu ChatGPT.
 
 AI digunakan untuk membantu memahami konsep exception handling, pembuatan custom exception, penggunaan JUnit 5, serta memberikan arahan dalam penulisan dan pemeriksaan kode program.
 
+# _______________________________________________________________
+# p14-transaksi-laporan
 
+# Jawaban Eksperimen Praktikum 6
+1. Saat IS NULL saya ganti menjadi = NULL, tabel Buku yang belum dikembalikan pada halaman Peminjaman menjadi kosong (tidak ada data yang tampil). Hal ini terjadi karena dalam SQL nilai NULL tidak bisa dibandingkan dengan operator =; ekspresi p.tanggal_kembali = NULL tidak pernah bernilai benar (true), melainkan unknown. Setelah saya kembalikan menjadi IS NULL, seluruh peminjaman aktif kembali tampil normal.
+
+2. Saat saya mencoba peminjaman keempat untuk anggota yang sama, aplikasi menolak transaksi dan menampilkan dialog peringatan bahwa anggota tersebut sudah mencapai batas maksimal peminjaman aktif (3 buku). (Ganti kalimat dalam kurung ini dengan teks dialog persis yang muncul di aplikasi Anda saat diuji.) Aturan batas pinjam tersebut diperiksa di kelas PeminjamanService (service/PeminjamanService.java), yang melempar AturanPeminjamanException. Exception ini kemudian ditangkap oleh PeminjamanController lalu ditampilkan ke layar melalui view.tampilkanPeringatan(e.getMessage()).
+
+3. Ketika saya berpindah ke tab Buku, stok buku langsung bertambah tanpa perlu menekan tombol refresh. Hal ini karena pada JendelaUtama, setiap halaman didaftarkan beserta aksi penyegarnya melalui tambahHalaman("Buku", panelBuku, bukuController::segarkan). Event halamanTabStateChanged pada JTabbedPane otomatis memanggil segarkan() setiap kali tab Buku dipilih, sehingga BukuController memuat ulang data terbaru dari MySQL yang stoknya sudah diperbarui saat proses pengembalian.
+
+# Jawaban Eksperimen Tugas 2
+1. Hasilnya dapat berbeda jika dicoba pada hari lain karena LaporanController.tampilkan() mengirimkan LocalDate.now() (tanggal sistem hari ini) sebagai parameter acuan ke LaporanDaoJdbc.peminjaman(...). Di dalam query SQL, kondisi status TERLAMBAT memeriksa p.tanggal_kembali IS NULL AND p.jatuh_tempo < ? terhadap nilai acuan tersebut. Jika aplikasi dibuka sebelum atau sesudah tanggal jatuh tempo suatu transaksi, jumlah peminjaman yang masuk kategori terlambat otomatis berubah.
+
+2. Ya, kolom Denda dapat langsung dijumlahkan menggunakan rumus =SUM(...) di Excel. Penyebabnya adalah BarisLaporanTableModel dan RekapBukuTableModel menyimpan nilai Denda sebagai angka (Long), bukan teks "Rp3.000". Format rupiah hanya diterapkan pada tampilan tabel Swing melalui RupiahRenderer. Saat EksporCsv.tulis() menulis file dengan pemisah titik koma (;) dan penanda UTF-8 BOM (\uFEFF), nilai yang tersimpan tetap angka murni (misalnya 0 dan 3000), sehingga Excel langsung mengenalinya sebagai tipe numerik.
+
+3. Pada file PDF hasil cetak, bagian header menampilkan judul sesuai format di LaporanController.cetak(), yaitu SiPerpus, <Nama Tab Aktif> <tanggal dari> sampai <tanggal sampai> (contoh: SiPerpus, Daftar Peminjaman 01/09/2026 sampai 30/09/2026), sedangkan bagian footer menampilkan nomor halaman dengan format Halaman 1, Halaman 2, dan seterusnya melalui MessageFormat di PanelLaporan.cetakTabelAktif(). Mode JTable.PrintMode.FIT_WIDTH juga membuat seluruh kolom tabel menyesuaikan lebar halaman dengan rapi.
+
+#  Tangkapan layar Test Results dengan 39 test lulus
+<img width="1920" height="1080" alt="Test Results dengan 39 test lulus" src="https://github.com/user-attachments/assets/81934c44-3ae0-4a27-9e2b-99a34daed99e" />
+
+# Deklarasi Penggunaan AI
+Saya menggunakan bantuan AI, yaitu Gemini.
+
+AI digunakan untuk membantu menyusun checklist tahapan pengerjaan modul Praktikum 1–6 serta Tugas 1 dan Tugas 2.
+
+Membantu melengkapi kode yang tidak dicetak penuh di modul (AnggotaDaoJdbc, BarisLaporanTableModel, RekapBuku, LaporanDao, PanelPeminjaman helper, dan PanelLaporan helper) serta memperbaiki penulisan karakter UTF-8 BOM (\uFEFF) pada EksporCsv dan EksporCsvTest.
+
+Memandu perancangan antarmuka di tab Design Apache NetBeans (GridBagLayout, Type Parameters, dan Custom Code model tabel/combo box) serta menelusuri error kompilasi dan jumlah test (dari 43 menjadi 39 test lulus setelah menghapus PerpanjanganTest dan menjalankan Clean & Test).
