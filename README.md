@@ -393,3 +393,18 @@ AI digunakan untuk membantu menyusun checklist tahapan pengerjaan modul Praktiku
 Membantu melengkapi kode yang tidak dicetak penuh di modul (AnggotaDaoJdbc, BarisLaporanTableModel, RekapBuku, LaporanDao, PanelPeminjaman helper, dan PanelLaporan helper) serta memperbaiki penulisan karakter UTF-8 BOM (\uFEFF) pada EksporCsv dan EksporCsvTest.
 
 Memandu perancangan antarmuka di tab Design Apache NetBeans (GridBagLayout, Type Parameters, dan Custom Code model tabel/combo box) serta menelusuri error kompilasi dan jumlah test (dari 43 menjadi 39 test lulus setelah menghapus PerpanjanganTest dan menjalankan Clean & Test).
+
+# _______________________________________________________________
+# p15-siperpus
+
+# Jawaban eksperimen praktikum 4
+1. Dua kali pertama muncul pesan salah beserta sisa percobaan. Pada kesalahan ketiga, aplikasi ditutup.
+
+2. Berhasil jika kata sandinya benar, karena spasi di awal dan akhir username dibuang oleh trim() di AutentikasiService.
+
+3. Login gagal karena pengaturan database tidak terbaca. Pesan yang diperkirakan muncul: "Database tidak dapat dihubungi. Pastikan MySQL aktif." Cocokkan dengan hasil di laptop Anda.
+
+4. Hasilnya sama dengan password_hash admin. Artinya database hanya menyimpan hash, bukan kata sandi asli.
+
+# Deklarasi AI
+Dalam mengerjakan praktikum Pertemuan 15 (SiPerpus), saya menggunakan AI Claude (Anthropic) untuk menjelaskan langkah praktikum, menyiapkan file Java login dan file test berdasarkan kode di modul.
